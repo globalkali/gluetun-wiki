@@ -30,6 +30,7 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       - VPN_SERVICE_PROVIDER=protonvpn
+      - FREE_ONLY=on  //must be on for free tier users
       - VPN_TYPE=wireguard
       - WIREGUARD_PRIVATE_KEY=wOEI9rqqbDwnN8/Bpp22sVz48T71vJ4fYmFWujulwUU=
       - SERVER_COUNTRIES=Netherlands
@@ -45,7 +46,7 @@ services:
 
 - `OPENVPN_USER` is your **OPENVPN specific** username. Find it at [account.proton.me/u/0/vpn/OpenVpnIKEv2](https://account.proton.me/u/0/vpn/OpenVpnIKEv2).
 - `OPENVPN_PASSWORD`
-
+- `FREE_ONLY`: on or off other wise it will give invalid credentials error
 ### Wireguard only
 
 - `VPN_TYPE=wireguard`
@@ -57,7 +58,6 @@ services:
 - `SERVER_REGIONS`: Comma separated list of regions
 - `SERVER_CITIES`: Comma separated list of cities
 - `SERVER_HOSTNAMES`: Comma separated list of server hostnames
-- `FREE_ONLY`: Filter only free tier servers by setting it to `on`. It defaults to `off`.
 - `STREAM_ONLY`: Filter only free tier servers by setting it to `on`. It defaults to `off`.
 - `SECURE_CORE_ONLY`: Filter only secure core servers by setting it to `on`. It defaults to `off`.
 - `TOR_ONLY`: Filter only TOR servers by setting it to `on`. It defaults to `off`.
